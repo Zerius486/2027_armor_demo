@@ -1,0 +1,23 @@
+menu "Armor Demo Configuration"
+
+    choice ARMOR_COLOR
+        prompt "Static digit color"
+        default ARMOR_COLOR_BLUE
+        help
+            Select armor plate digit color. Can also be overridden via CMake -DARMOR_COLOR=blue|red.
+
+        config ARMOR_COLOR_BLUE
+            bool "Blue"
+
+        config ARMOR_COLOR_RED
+            bool "Red"
+    endchoice
+
+    config ARMOR_NUMBER
+        int "Static digit number (1-7)"
+        range 1 7
+        default 1
+        help
+            Select armor plate digit number (1 to 7). Can also be overridden via CMake -DARMOR_NUMBER=1..7.
+
+endmenu
